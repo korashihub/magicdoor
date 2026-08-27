@@ -1,0 +1,72 @@
+.md-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  border: none;
+  font-family: var(--font-body);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  letter-spacing: var(--btn-letter-spacing);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.md-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.md-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Standard CTA — muted forest green */
+.md-btn--primary {
+  background: var(--color-forest);
+  color: #ffffff;
+}
+
+.md-btn--primary:hover:not(:disabled) {
+  background: var(--color-forest-hover);
+}
+
+/* Web3 CTA — Digital Gold (same shape as Schedule a Viewing) */
+.md-btn--web3 {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.md-btn--web3:hover:not(:disabled) {
+  background: var(--color-gold-hover);
+}
+
+.md-btn--ghost {
+  background: transparent;
+  color: var(--color-navy);
+  border: 1px solid var(--color-border-strong);
+}
+
+.md-btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.md-btn--ghost-web3 {
+  background: var(--color-gold-soft);
+  color: var(--color-gold-deep);
+  border: 1px solid var(--color-gold-border);
+}
+
+.md-btn--ghost-web3:hover:not(:disabled) {
+  background: rgba(200, 164, 92, 0.22);
+}
+
+.md-btn--block {
+  width: 100%;
+}

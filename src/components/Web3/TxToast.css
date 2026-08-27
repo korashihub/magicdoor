@@ -1,0 +1,106 @@
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--card-radius);
+  min-width: 300px;
+  max-width: 380px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: var(--deed-accent-width) solid var(--color-gold);
+  box-shadow: var(--card-shadow-hover);
+  animation: slideIn 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(60px) scale(0.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.toast__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toast__icon--success {
+  background: var(--color-forest-soft);
+  color: var(--color-forest);
+  border: 1px solid rgba(61, 92, 72, 0.25);
+}
+
+.toast__icon--error {
+  background: rgba(155, 59, 59, 0.12);
+  color: var(--color-error);
+  border: 1px solid rgba(155, 59, 59, 0.25);
+}
+
+.toast__icon--pending {
+  background: var(--color-gold-soft);
+  color: var(--color-gold-deep);
+  border: 1px solid var(--color-gold-border);
+}
+
+.toast__icon--info {
+  background: var(--color-surface-muted);
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+}
+
+.toast__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+}
+
+.toast__message {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+}
+
+.toast__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  animation: shrink 6s linear forwards;
+}
+
+.toast--success .toast__bar { background: var(--color-forest); }
+.toast--error .toast__bar { background: var(--color-error); }
+.toast--pending .toast__bar { background: var(--color-gold); animation-duration: 10s; }
+.toast--info .toast__bar { background: var(--color-navy); }
+
+@keyframes shrink {
+  from { width: 100%; }
+  to { width: 0; }
+}
+
+.spin { display: inline-block; animation: rotate 1s linear infinite; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

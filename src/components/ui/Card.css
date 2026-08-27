@@ -1,0 +1,30 @@
+.md-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.md-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.md-card--property {
+  border-left: 1px solid var(--color-border);
+}
+
+/* Digital Deed / Web3 — only differentiator is the gold accent edge */
+.md-card--deed {
+  border-left: var(--deed-accent-width) solid var(--color-gold);
+}
+
+.md-card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.md-card--flush .md-card__body {
+  padding: var(--card-padding);
+}

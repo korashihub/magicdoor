@@ -1,0 +1,606 @@
+.nft-page {
+  min-height: 100vh;
+  background: var(--color-parchment);
+  padding: calc(var(--nav-height) + 28px) 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nft-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.nft-label {
+  display: inline-block;
+  background: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-gold-deep);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.nft-header__text h1 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--color-navy);
+  text-align: left;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.nft-header__text p {
+  color: var(--color-ink-secondary);
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.55;
+  font-family: var(--font-body);
+}
+
+.nft-filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--btn-radius);
+  color: var(--color-ink-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.filter-btn:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-navy);
+}
+
+.filter-btn.active {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold-border);
+  color: var(--color-navy);
+}
+
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Digital Deed Card — unified card system + gold left edge */
+.nft-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: var(--deed-accent-width) solid var(--color-gold);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.nft-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.nft-card--owned {
+  border-left-color: var(--color-gold);
+}
+
+.nft-card__img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.nft-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.nft-card:hover .nft-card__img img {
+  transform: scale(1.04);
+}
+
+.nft-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(26, 43, 60, 0.15) 0%, transparent 40%, rgba(26, 43, 60, 0.55) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  gap: 8px;
+}
+
+.nft-id {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: var(--tracking-technical);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #fff;
+  background: rgba(26, 43, 60, 0.65);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.owned-badge {
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-left: auto;
+  font-family: var(--font-body);
+}
+
+.price-change {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-technical);
+}
+
+.price-change.positive {
+  background: var(--color-forest-soft);
+  color: var(--color-forest);
+  border: 1px solid rgba(61, 92, 72, 0.25);
+}
+
+.price-change.negative {
+  background: rgba(155, 59, 59, 0.12);
+  color: var(--color-error);
+  border: 1px solid rgba(155, 59, 59, 0.25);
+}
+
+.nft-card__body {
+  padding: var(--card-padding);
+}
+
+.nft-card__top {
+  margin-bottom: 16px;
+}
+
+.nft-card__top h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.nft-card__location {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+}
+
+.nft-card__price-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-block span {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+.price-block strong {
+  font-size: 14px;
+  color: var(--color-navy);
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-technical);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-block strong.apy {
+  color: var(--color-forest);
+}
+
+.availability-bar {
+  margin-bottom: 12px;
+}
+
+.bar-track {
+  height: 4px;
+  background: var(--color-parchment-deep);
+  border-radius: 2px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--color-gold);
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.availability-bar span {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.owned-info {
+  background: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--color-ink-secondary);
+  margin-bottom: 12px;
+}
+
+.owned-info strong {
+  color: var(--color-gold-deep);
+}
+
+.card-cta {
+  width: 100%;
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  background: var(--color-gold);
+  border: none;
+  border-radius: var(--btn-radius);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  letter-spacing: var(--btn-letter-spacing);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card-cta:hover {
+  background: var(--color-gold-hover);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 43, 60, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: var(--deed-accent-width) solid var(--color-gold);
+  border-radius: var(--card-radius);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--card-shadow-hover);
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-navy);
+}
+
+.modal-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+.modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-img__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(26, 43, 60, 0.55));
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+.nft-badge {
+  background: rgba(249, 246, 240, 0.92);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-navy);
+  font-size: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: var(--tracking-technical);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-body h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-navy);
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.modal-location {
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: var(--color-surface-muted);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat strong {
+  font-size: 16px;
+  color: var(--color-navy);
+  font-weight: 700;
+  letter-spacing: var(--tracking-technical);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat strong.owned {
+  color: var(--color-gold-deep);
+}
+
+.modal-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--color-surface-muted);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.modal-tabs button {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-tabs button.active {
+  background: var(--color-surface);
+  color: var(--color-navy);
+  box-shadow: var(--card-shadow);
+}
+
+.trade-panel label {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+}
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.amount-row button {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--btn-radius);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  color: var(--color-navy);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amount-row button:hover {
+  background: var(--color-parchment-deep);
+}
+
+.amount-row input {
+  flex: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--btn-radius);
+  padding: 9px 14px;
+  color: var(--color-navy);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-technical);
+}
+
+.amount-row input:focus {
+  border-color: var(--color-gold);
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  margin-bottom: 16px;
+}
+
+.cost-row span {
+  font-size: 14px;
+  color: var(--color-ink-secondary);
+}
+
+.cost-row strong {
+  font-size: 18px;
+  color: var(--color-navy);
+  font-weight: 700;
+  letter-spacing: var(--tracking-technical);
+}
+
+.fee-note {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.trade-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, background 0.2s;
+  letter-spacing: var(--btn-letter-spacing);
+}
+
+.trade-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.trade-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.buy-btn {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.buy-btn:hover:not(:disabled) {
+  background: var(--color-gold-hover);
+}
+
+.sell-btn {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.sell-btn:hover:not(:disabled) {
+  background: #243849;
+}
+
+@media (max-width: 768px) {
+  .nft-page { padding: calc(var(--nav-height) + 16px) 16px 60px; }
+  .nft-header { flex-direction: column; }
+  .nft-header__text h1 { font-size: 32px; }
+  .nft-grid { grid-template-columns: 1fr; }
+}

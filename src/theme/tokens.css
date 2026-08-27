@@ -1,0 +1,107 @@
+/**
+ * Premium Hybrid — Parchment & Ink design tokens
+ * Bridging brick-and-mortar trust with blockchain clarity.
+ * AAA contrast targets: navy/ink on parchment, white on forest green.
+ */
+
+:root {
+  /* Surfaces */
+  --color-parchment: #F9F6F0;
+  --color-parchment-deep: #F0EBE1;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3EFE6;
+
+  /* Ink */
+  --color-navy: #1A2B3C;
+  --color-ink: #1A2B3C;
+  --color-ink-secondary: #3D4F5F;
+  --color-ink-muted: #5A6B7A;
+  --color-ink-faint: #7A8A98;
+
+  /* Accents */
+  --color-forest: #3D5C48;
+  --color-forest-hover: #2F4838;
+  --color-forest-soft: rgba(61, 92, 72, 0.12);
+  --color-gold: #C8A45C;
+  --color-gold-hover: #B8923F;
+  --color-gold-deep: #8B6F2E;
+  --color-gold-soft: rgba(200, 164, 92, 0.14);
+  --color-gold-border: rgba(200, 164, 92, 0.45);
+
+  /* Semantic */
+  --color-success: #2F6B4A;
+  --color-error: #9B3B3B;
+  --color-border: rgba(26, 43, 60, 0.12);
+  --color-border-strong: rgba(26, 43, 60, 0.22);
+
+  /* Typography — one modern family for full consistency */
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-body: "Outfit", system-ui, -apple-system, sans-serif;
+  --tracking-technical: 0.04em;
+  --tracking-label: 0.1em;
+
+  /* Unified Card System */
+  --card-radius: 12px;
+  --card-padding: 20px;
+  --card-shadow: 0 4px 20px rgba(26, 43, 60, 0.06);
+  --card-shadow-hover: 0 8px 28px rgba(26, 43, 60, 0.1);
+  --deed-accent-width: 2px;
+
+  /* Buttons (shared geometry) */
+  --btn-radius: 8px;
+  --btn-padding-y: 12px;
+  --btn-padding-x: 24px;
+  --btn-font-size: 14px;
+  --btn-font-weight: 700;
+  --btn-letter-spacing: 0.04em;
+
+  /* Layout */
+  --nav-height: 72px;
+  --page-max: 1280px;
+  --section-gap: 32px;
+}
+
+/* Heritage Bridge — technical data without monospace */
+.data-technical {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: var(--tracking-technical);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy);
+}
+
+.label-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.label-eyebrow--web3 {
+  color: var(--color-gold-deep);
+  background: var(--color-gold-soft);
+  border: 1px solid var(--color-gold-border);
+  padding: 5px 12px;
+  border-radius: 4px;
+}
+
+/* Global type consistency */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
